@@ -47,9 +47,9 @@ public:
     User* authenticateUser(const string& username, const string& password) {
         const char* sql = "SELECT u_id, username, password FROM users WHERE username = ? AND password = ?";
         sqlite3_stmt* stmt;
-        if (sqlite3_prepare_v2(db, sql, -1, &stmt, 0) != SQLITE_OK))
+        if (sqlite3_prepare_v2(db, sql, -1, &stmt, 0) != SQLITE_OK)
         {
-            cerr << "Error preparing statement: " << sqlite3_errmsg(db) <, "\n";
+            cerr << "Error preparing statement: " << sqlite3_errmsg(db) << "\n";
             return nullptr;
         }
         sqlite3_bind_text(stmt, 1, username.c_str(), -1, SQLITE_TRANSIENT);
