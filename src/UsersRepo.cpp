@@ -8,7 +8,8 @@ class UserRepo {
 private:
     sqlite3* db;
 public:
-    UserRepo(sqlite3* db){
+    UserRepo(sqlite3* db)
+    {
         this->db = db;
         const char* sql = R"(
             CREATE TABLE IF NOT EXISTS users (
@@ -27,7 +28,8 @@ public:
         }
     }
 
-    bool saveUser(const User& user) {
+    bool saveUser(const User& user)
+    {
         char* errMsg;
         const char* sql = "INSERT INTO users VALUES (?, ?, ?)";
         sqlite3_stmt* stmt;
@@ -44,7 +46,8 @@ public:
         return result;
     }
 
-    User* authenticateUser(const string& username, const string& password) {
+    User* authenticateUser(const string& username, const string& password) 
+    {
         const char* sql = "SELECT u_id, username, password FROM users WHERE username = ? AND password = ?";
         sqlite3_stmt* stmt;
         if (sqlite3_prepare_v2(db, sql, -1, &stmt, 0) != SQLITE_OK)

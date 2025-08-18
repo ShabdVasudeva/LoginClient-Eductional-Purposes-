@@ -11,7 +11,8 @@ private:
     string username;
     string password;
 
-    string generateUniqueId() {
+    string generateUniqueId() 
+    {
         static random_device rd;
         static mt19937 gen(rd());
         static uniform_int_distribution<> distribute(0, 15);
@@ -24,37 +25,44 @@ private:
         return uid;
     }
 public:
-    User(const string& user, const string& password) {
+    User(const string& user, const string& password) 
+    {
         this->username = user;
         this->password = password;
         this->u_id = stoi(generateUniqueId(), NULL, 16);
     }
 
-    User(const int& u_id, string& user, const string& password) {
+    User(const int& u_id, string& user, const string& password) 
+    {
         this->username = user;
         this->password = password;
         this->u_id = u_id;
     }
 
-    string getUsername() const {
+    string getUsername() const 
+    {
         return username;
     }
 
-    string getPassword() const {
+    string getPassword() const 
+    {
         return password;
     }
 
-    void setPassword(const string& newPassword) {
+    void setPassword(const string& newPassword) 
+    {
         this->password = newPassword;
         cout << "Password has been updated successfully." << endl;
     }
 
-    void setUsername(const string& newUsername) {
+    void setUsername(const string& newUsername) 
+    {
         this->username = newUsername;
         cout << "Username has been updated successfully." << endl;
     }
 
-    int getUId() const {
+    int getUId() const 
+    {
         return u_id;
     }    
 };

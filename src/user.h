@@ -1,6 +1,9 @@
 #ifndef USER_H
 #define USER_H
 
+#pragma once
+#include <iostream>
+#include <random>
 #include <string>
 #include "include/sqlite3.h"
 
