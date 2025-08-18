@@ -6,7 +6,7 @@
 #include <string>
 #include "user.h"
 #include "UserRepo.hpp"
-#include "include/sqlite3.h"
+#include "sqlite3.h"
 
 class LoginClient {
 private:

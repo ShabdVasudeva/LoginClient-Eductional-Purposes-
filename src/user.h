@@ -5,21 +5,21 @@
 #include <iostream>
 #include <random>
 #include <string>
-#include "include/sqlite3.h"
 
 class User {
 private:
-    int u_id;
+    std::string u_id;
     std::string username;
     std::string password;
 public:
+    std::string generateUniqueId();
     User(const std::string& user, const std::string& password);
-    User(const int, const std::string& user, const std::string& password);
+    User(const std::string& u_id, const std::string& user, const std::string& password);
     std::string getUsername() const;
     std::string getPassword() const;
-    void setPassword(const string& newPassword);
-    void setUsername(const string& newUsername);
-    int getUId() const;
+    void setPassword(const std::string& newPassword);
+    void setUsername(const std::string& newUsername);
+    std::string getUId() const;
 };
 
 #endif

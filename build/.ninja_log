@@ -1,0 +1,14 @@
+# ninja log v7
+4	1219	7772294721863723	CMakeFiles/login_app.dir/main.cxx.obj	9e6a00a8517b603f
+103	1299	7772294722941079	CMakeFiles/login_app.dir/src/LoginClient.cpp.obj	b895b7946bb5b98e
+147	1363	7772294723370831	CMakeFiles/login_app.dir/src/UsersRepo.cpp.obj	ad1a0bce7ef1f01f
+55	1398	7772294722456350	CMakeFiles/login_app.dir/src/user.cpp.obj	1204d822c94ac943
+188	9849	7772294723792811	CMakeFiles/login_app.dir/include/sqlite3.c.obj	11c24992e6979ec
+9852	10177	7772294820415561	login_app.exe	b4998f2e325557c7
+12	1025	7772296167007285	CMakeFiles/login_app.dir/main.cxx.obj	9e6a00a8517b603f
+72	1071	7772296167612559	CMakeFiles/login_app.dir/src/UsersRepo.cpp.obj	ad1a0bce7ef1f01f
+1072	1404	7772296177566907	login_app.exe	b4998f2e325557c7
+11	1168	7772298972044016	CMakeFiles/login_app.dir/main.cxx.obj	9e6a00a8517b603f
+1169	1438	7772298983604161	login_app.exe	b4998f2e325557c7
+11	1233	7772300398073115	CMakeFiles/login_app.dir/main.cxx.obj	9e6a00a8517b603f
+1234	1518	7772300410257243	login_app.exe	b4998f2e325557c7

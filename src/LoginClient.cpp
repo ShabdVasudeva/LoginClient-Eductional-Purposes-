@@ -2,37 +2,33 @@
 #include <string.h>
 #include "user.h"
 #include "UserRepo.hpp"
-#include "include/sqlite3.h"
+#include "sqlite3.h"
+#include "LoginClient.hpp"
 
 using namespace std;
 
-class LoginClient {
-private:
-    UserRepo* userRepo;
-public:
-    LoginClient()
+LoginClient::LoginClient()
+{
+    sqlite3* db;
+    if (sqlite3_open("users.db", &db) != SQLITE_OK)
     {
-        sqlite3* db;
-        if (sqlite3_open("users.db", &db) != SQLITE_OK)
-        {
-            cerr << "Error opening database: " << sqlite3_errmsg(db) << "\n";
-        }
-        this->userRepo = new UserRepo(db);
+        cerr << "Error opening database: " << sqlite3_errmsg(db) << "\n";
     }
-    
-    bool signUp(const string& username, const string& password)
-    {
-        User newUser(username, password);
-        return userRepo->saveUser(newUser);
-    }
+    this->userRepo = new UserRepo(db);
+}
 
-    User* login(const string& username, const string& password)
-    {
-        return userRepo->authenticateUser(username, password);
-    }
+bool LoginClient::signUp(const string& username, const string& password)
+{
+    User newUser(username, password);
+    return userRepo->saveUser(newUser);
+}
 
-    ~LoginClient()
-    {
-        delete userRepo;
-    }
-};
+User* LoginClient::login(const string& username, const string& password)
+{
+    return userRepo->authenticateUser(username, password);
+}
+
+LoginClient::~LoginClient()
+{
+    delete userRepo;
+}

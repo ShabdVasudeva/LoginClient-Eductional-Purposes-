@@ -5,64 +5,57 @@
 
 using namespace std;
 
-class User {
-private:
-    int u_id;
-    string username;
-    string password;
-
-    string generateUniqueId() 
+string User::generateUniqueId() 
+{
+    static random_device rd;
+    static mt19937 gen(rd());
+    static uniform_int_distribution<> distribute(0, 15);
+    const char* hex = "0123456789abcdef";
+    string uid;
+    for (int i = 0; i < 32; i++)
     {
-        static random_device rd;
-        static mt19937 gen(rd());
-        static uniform_int_distribution<> distribute(0, 15);
-        const char* hex = "0123456789abcdef";
-        string uid;
-        for (int i = 0; i < 32; i++)
-        {
-            uid += hex[distribute(gen)];
-        }
-        return uid;
+        uid += hex[distribute(gen)];
     }
-public:
-    User(const string& user, const string& password) 
-    {
-        this->username = user;
-        this->password = password;
-        this->u_id = stoi(generateUniqueId(), NULL, 16);
-    }
+    return uid;
+}
 
-    User(const int& u_id, string& user, const string& password) 
-    {
-        this->username = user;
-        this->password = password;
-        this->u_id = u_id;
-    }
+User::User(const string& user, const string& password) 
+{
+    this->username = user;
+    this->password = password;
+    this->u_id = generateUniqueId();
+}
 
-    string getUsername() const 
-    {
-        return username;
-    }
+User::User(const string& u_id, const string& user, const string& password) 
+{
+    this->username = user;
+    this->password = password;
+    this->u_id = u_id;
+}
 
-    string getPassword() const 
-    {
-        return password;
-    }
+string User::getUsername() const 
+{
+    return username;
+}
 
-    void setPassword(const string& newPassword) 
-    {
-        this->password = newPassword;
-        cout << "Password has been updated successfully." << endl;
-    }
+string User::getPassword() const 
+{
+    return password;
+}
 
-    void setUsername(const string& newUsername) 
-    {
-        this->username = newUsername;
-        cout << "Username has been updated successfully." << endl;
-    }
+void User::setPassword(const string& newPassword) 
+{
+    this->password = newPassword;
+    cout << "Password has been updated successfully." << endl;
+}
 
-    int getUId() const 
-    {
-        return u_id;
-    }    
-};
+void User::setUsername(const string& newUsername) 
+{
+    this->username = newUsername;
+    cout << "Username has been updated successfully." << endl;
+}
+
+string User::getUId() const 
+{
+    return u_id;
+}

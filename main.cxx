@@ -2,6 +2,8 @@
 #include <string.h>
 #include "src/LoginClient.hpp"
 #include "src/user.h"
+#include "src/UserRepo.hpp"
+#include "include/sqlite3.h"
 
 using namespace std;
 
@@ -15,8 +17,20 @@ void runMenu()
 
 void displayUserDetails(const User* user)
 {
+    for (int i = 0; i < 20; i++)
+    {
+        cout << "-" << " ";
+    }
+    cout << "\n";
+    cout << "User Details:" << "\n" << "\n";
     cout << "Unique User ID: " << user->getUId() << "\n" << "Username: " << user->getUsername() << "\n" << "Password: " << user->getPassword() << "\n";
     cout << "Please remember to keep your password secure!" << "\n";
+    cout << "\n-- Press Any Key to Continue --" << "\n";
+    for (int i = 0; i < 20; i++)
+    {
+        cout << "-" << " ";
+    }
+    cin.get();
 }
 
 int main() 
@@ -36,7 +50,7 @@ int main()
             getline(cin, username);
             cout << "Enter the password: ";
             getline(cin, password);
-            if (LoginClient.signUp(username, password))
+            if (LoginClient.signUp(username, password) == true)
             {
                 cout << "User signed up successfully!" << "\n";
             } else
@@ -59,7 +73,7 @@ int main()
                 delete user; // Clean up the dynamically allocated User object
             } else
             {
-                cout << "Login failed, please checl your username and password." << "\n";
+                cout << "Login failed, please check your username and password." << "\n";
                 cout << "If you don't have an account, please sign up first." << "\n";
 
             }

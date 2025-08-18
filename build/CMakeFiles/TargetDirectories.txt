@@ -1,0 +1,3 @@
+C:/Users/Shabd/IdeaProjects/testing/build/CMakeFiles/login_app.dir
+C:/Users/Shabd/IdeaProjects/testing/build/CMakeFiles/edit_cache.dir
+C:/Users/Shabd/IdeaProjects/testing/build/CMakeFiles/rebuild_cache.dir

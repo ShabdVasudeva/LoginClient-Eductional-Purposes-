@@ -4,7 +4,7 @@
 #pragma once
 #include <iostream>
 #include "user.h"
-#include "include/sqlite3.h"
+#include "sqlite3.h"
 
 class UserRepo {
 private:
@@ -12,7 +12,7 @@ private:
 public:
     UserRepo(sqlite3* db);
     bool saveUser(const User& user);
-    User* authenticateUser(const std::string username, const std::string& password);
+    User *authenticateUser(const std::string &username, const std::string &password);
     ~UserRepo()
     {
         if (db)
